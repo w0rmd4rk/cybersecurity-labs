@@ -12,6 +12,7 @@ Wazuh, auditd, listas CDB, XML de reglas, Bash, Nagios Core, NRPE, Kali Linux
 Reglas operando y alertas generadas con ataques simulados (5–26 oct 2026).
 
 ## Evidencia
+- [`proyecto-final-nagios.md`](evidencia/proyecto-final-nagios.md): proyecto final de Nagios (texto saneado)
 - [`aplicar_reglas.sh`](evidencia/aplicar_reglas.sh)
 - [`actualizar_agente.sh`](evidencia/actualizar_agente.sh)
 - [`ver_ip_wazuh.sh`](evidencia/ver_ip_wazuh.sh)

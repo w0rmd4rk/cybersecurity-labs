@@ -13,6 +13,7 @@ Laboratorios y prácticas de ciberseguridad que hice en la Ingeniería en TI y C
 | [Máquinas CTF: baseme y twisted](ctf-baseme-twisted/) | Enumeración, explotación y escalada de privilegios con bitácora |
 | [PortSwigger y Metasploit](labs-web-y-metasploit/) | CSRF, XSS reflejado, clickjacking, control de acceso roto; explotación de Metasploitable |
 | [DAST con OWASP ZAP sobre DVWA](dast-zap-dvwa/) | 20 tipos de alerta clasificados por riesgo |
+| [Análisis de tráfico con Wireshark](analisis-de-trafico-wireshark/) | DNS, HTTP, TCP y credenciales FTP en texto claro |
 | [Kit de pentesting para Moodle](moodle-pentest-scripts/) | Script Bash que integra 7 escáneres (Nmap, ffuf, Nuclei, droopescan…) |
 | [Ataque de diccionario distribuido](john-diccionario-distribuido/) | John the Ripper repartido entre 16 equipos; 11 de 20 contraseñas recuperadas |
 
