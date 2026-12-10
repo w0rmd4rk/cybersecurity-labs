@@ -1,12 +1,12 @@
 # Servidores y redes
 
-**Fecha:** 2025 (ITM)
+**Fecha:** Abr 2025 (ITM, Administración y Seguridad de Redes)
 
 ## Qué hice
-Correo con iRedMail (Postfix, Dovecot, Roundcube), web con Caddy y FTP con vsftpd en Ubuntu Server, con acceso por IP en firewalld. VLANs, troncales e inter-VLAN en Packet Tracer y equipo Cisco físico.
+Proyecto final: servidor de correo con iRedMail (Postfix, Dovecot, Roundcube) en Ubuntu Server, con alta de dominio y usuarios en iRedAdmin y prueba de envío entre cuentas; web con Caddy y FTP con vsftpd, con control de acceso por IP usando rich rules de firewalld (allow/drop por origen y puerto). VLANs, troncales e inter-VLAN en Packet Tracer y equipo Cisco físico.
 
 ## Herramientas
-Ubuntu Server, Postfix, Dovecot, Caddy, vsftpd, firewalld, Cisco IOS, Packet Tracer
+Ubuntu Server, iRedMail, Postfix, Dovecot, Roundcube, iRedAdmin, Caddy, vsftpd, firewalld, Cisco IOS, Packet Tracer
 
 ## Resultado
 Servicios funcionando en laboratorio.

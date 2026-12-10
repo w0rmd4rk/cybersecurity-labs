@@ -3,7 +3,7 @@
 **Fecha:** Oct 2026 (Wazuh) y May 2025 (Nagios)
 
 ## Qué hice
-Wazuh (manager + agente en Ubuntu Server) con auditd y 27 reglas personalizadas hechas con apoyo de IA, como pidió el curso: fuerza bruta SSH (5 fallos en 60 s desde la misma IP), accesos fuera de horario, cuentas de servicio, escalada, borrado de logs, persistencia, exfiltración y túneles. Nagios Core con NRPE y plugins para recursos e inicios de sesión SSH.
+Wazuh (manager + agente en Ubuntu Server) con auditd y 27 reglas personalizadas hechas con apoyo de IA, como pidió el curso: fuerza bruta SSH (5 fallos en 60 s desde la misma IP), accesos fuera de horario, cuentas de servicio, escalada, borrado de logs, persistencia, exfiltración y túneles. Proyecto final de monitoreo (may 2025): Nagios Core 4.5.4 con NRPE vigilando un cliente Linux remoto, 6 plugins propios (check_disk, check_load, check_memory, check_uptime, check_ping_client y check_ssh_logins), simulación de fallas para comprobar las alertas y comparativa con Zabbix, Prometheus, PRTG e Icinga.
 
 ## Herramientas
 Wazuh, auditd, listas CDB, XML de reglas, Bash, Nagios Core, NRPE, Kali Linux
