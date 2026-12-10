@@ -1,0 +1,158 @@
+   [empresa del caso]
+                                                      3 de noviembre de 2026
+
+   Reporte de Avance (Corte: Semana 1)
+   Equipo Núcleo · Alta disponibilidad y recuperación del Núcleo: réplica síncrona y simulacro de
+   conmutación
+
+   1. Avance contra el plan.
+
+   El avance actual corresponde al cierre exitoso de nuestra semana 0 que es nuestra fase de
+   preparación previa. El Equipo Núcleo reporta un cumplimiento del 100% en los objetivos de
+   alistamiento. Contar con esta Semana 0 fue fundamental, ya que nos sirvió como margen
+   de ajuste para resolver y dar respuesta inmediata a los recortes presupuestales y
+   modificaciones de calendario dictados recientemente por la dirección, logrando adaptar
+   nuestra estrategia sin afectar el arranque técnico.
+
+   Con esta preparación, el equipo cuenta con los recursos listos y puede arrancar
+   formalmente su semana 1. En el presente reporte se detallan los ajustes de fechas, costos y
+   cambios tácticos que serán implementados a partir de la siguiente semana operativa(1) para
+   garantizar la continuidad técnica y el cumplimiento de los objetivos de alta disponibilidad del
+   proyecto.
+
+   2. El impacto de esta nota en nuestro proyecto y en el otro.
+
+Nota                         Impacto equipo Núcleo                  Impacto equipo Producto
+
+Punto 2: Se aprobó una       Costo: El recorte afecta la            Costo: Debido a la reducción del
+bolsa   compartida      de   estimación inicial de presupuesto      presupuesto        aprobado,      fue
+$336,750, el 75% de los      de $178,800 que hizo el equipo. Lo     necesario optimizar el cronograma
+$449,000 que se pidieron.    que nos obliga a reducir días de       ajustándose a lo estrictamente
+                             trabajo del DBA para ajustarnos al     necesario. ​
+                             nuevo presupuesto y mantener los       ​
+                             $50,000      asignados     a     la    Adicionalmente, el presupuesto
+                             infraestructura,   la   cual    es     asignado a la ampliación física del
+                             fundamental para el desarrollo de      SIEM se redujo de $85,000 a
+                             nuestro proyecto.                      $10,000 MXN; este ajuste técnico
+                                                                    asume que el volumen de los
+                                                                    registros (logs), dada la escala de la
+                                                                    empresa,      exigirá   una    menor
+                                                                    capacidad de almacenamiento de la
+                                                                    proyectada inicialmente.
+
+Punto 3: No se autoriza      Tiempo: Impacta directamente en        Tiempo: La restricción del Núcleo
+ningún cambio en el          el simulacro de conmutación que        para las semanas 7 y 8 impide
+Núcleo en las semanas 7 y    se planeaba ejecutar en la semana      ejecutar   el     simulacro       de
+8, incluido el simulacro.    7. Por lo que nos vemos obligados      conmutación en su fecha original. ​
+                             a cambiar la fecha del simulacro a
+                             la semana 10 y ajustar las demás       Aunque      nuestras    tareas    de
+                             actividades durante las semanas        configuración finalizarán antes de
+                             previas.                               esta restricción, el simulacro se ve
+                                                                    afectado por lo que la fecha
+                                                                    acordada se cambia a la semana
+   [empresa del caso]
+                                                   3 de noviembre de 2026
+
+                                                                 10.
+
+Punto 4: [persona] no   Alcance: No hay algún impacto        Tiempo: La prohibición de intervenir
+autorizó cambios en motor antifraude    directo en nuestro alcance. La       motor antifraude antes de la semana 7 altera
+antes de la semana 7.       restricción de código sobre motor antifraude     nuestro plan original.​
+                            impacta exclusivamente la ruta
+                            crítica del Equipo Producto. El      Esta restricción nos obliga a
+                            alcance técnico de nuestra réplica   posponer y concentrar todas las
+                            síncrona del Núcleo se mantiene      modificaciones     de   código    y
+                            intacto. Nuestro único riesgo        despliegues en motor antifraude durante las
+                            indirecto es que Producto no logre   semanas 7 y 8. En consecuencia, el
+                            completar esa integración a tiempo   trabajo se serializa forzosamente
+                            para     empatar    con    nuestro   (avanzando en el Núcleo las
+                            simulacro conjunto en la Semana      primeras semanas y en motor antifraude al
+                            10.                                  final), lo que prolonga la duración
+                                                                 total del proyecto y cambia nuestra
+                                                                 ruta crítica.
+[empresa del caso]
+                                                                                          3 de noviembre de 2026
+
+3. El plan ajustado de la semana 2 a la 10.
+
+Para adaptarnos a las restricciones de negocio y de presupuesto manteniendo la viabilidad técnica, nuestro cronograma se
+reestructuró bajo las siguientes fases:
+
+   ●​ Reducción de costos y Fast-Tracking (Semanas 2 y 3): Se comprimieron los días de ejecución de la configuración del
+      servidor secundario (2.1) y se recorrieron los de la redacción del Runbook (2.2). Al ejecutar estas labores en paralelo, se
+      reducen los días de trabajo del DBA, lo que permite absorber el déficit presupuestal y mantener la infraestructura con el
+      mismo presupuesto.
+   ●​ Liberación de recursos y apoyo cruzado (Semanas 4 a 6): Durante este periodo, el Equipo Núcleo no ejecutará tareas
+      de este proyecto pero sí apoyaremos al equipo Producto con su proyecto durante las semanas 3 y 4.. El DBA y el Ingeniero
+      de Infraestructura 2 regresarán a su operación regular dentro de [empresa del caso].
+[empresa del caso]
+                                                                                       3 de noviembre de 2026
+
+ ●​ Cumplimiento de Congelamiento Operativo (Semanas 7 y 8): Se acata de forma estricta la orden de Dirección por el
+    lanzamiento de la tarjeta co-brandeada, asegurando cero intervenciones sobre el motor transaccional en producción
+    durante estas dos semanas.
+ ●​ Validación y Simulacro Conjunto (Semanas 9 y 10): Las pruebas técnicas aisladas de disponibilidad y red (3.1 y 3.2) se
+    reubicaron en la Semana 9 y principios de la 10. Esto garantiza una validación técnica inmediata tras el descongelamiento
+    del sistema, asegurando el RPO 0 justo antes de ejecutar el Simulacro Conjunto de Conmutación (PT4), programado para
+    el jueves de la Semana 10 en sincronía con el Equipo Producto.
+  [empresa del caso]
+                                                      3 de noviembre de 2026
+
+  4. La propuesta conjunta de reparto del presupuesto.
+
+  De la bolsa total de $336,750 MXN aprobada por la dirección, el reparto acordado es el
+  siguiente:
+      ●​ Equipo Núcleo ($164,400 MXN): Para ajustarnos al recorte, el Equipo Núcleo
+         optimizó su carga de trabajo reduciendo 3 días de participación del DBA, logrando
+         un ahorro de $14,400 MXN. Sin embargo, se mantuvo intacta la partida para la
+         infraestructura en la nube ($50,000 MXN estimados), ya que el motor transaccional
+         exige un servidor de alta capacidad para garantizar el RPO 0 sin afectar la operación
+         del banco.
+      ●​ Equipo Producto ($170,000 MXN): Presupuesto ajustado y aceptado por el Equipo
+         Producto para cubrir el desarrollo y licenciamiento de la consola SIEM.
+      ●​ Remanente a favor del proyecto ($2,350 MXN): Es el saldo sobrante de la bolsa
+         compartida que no será utilizado por ninguno de los dos equipos y queda como
+         reserva.
+
+Concepto/Recurso            Carga de Trabajo (días)    Tarifa Interna          Costo total (MXN)
+(Paquetes)                                             Estimada
+
+Administrador de Base de
+                            16 días                    $4,800 /día             $76,800
+Datos (DBA) - PT2, PT3
+
+Ingeniero de
+Infraestructura 2 - PT3,    7 días                     $3,200 /días            $22,400
+PT4
+
+Desarrollador de Equipo     2 días                     $3,600/días             $7,200
+Producto- PT1
+
+Especialistas en conjunto   1 día                      $8,000 /día conjunto    $8,000
+(DBA e Ing. 2) -PT4,
+Simulacro                                              ($4,800 del DBA + día
+                                                       del ingeniero que son
+                                                       $3,200)
+
+Infraestructura y           Aprovisionamiento          Asignación global       $50,000
+Licenciamiento - Servidor
+y pruebas
+ [empresa del caso]
+                                                  3 de noviembre de 2026
+
+TOTAL ESTIMADO                                                              $164,400
+
+ 5. Las decisiones que necesitan, y de quién.
+
+ Del Comité de Dirección ([persona] / [persona]): Aprobación del reparto de la bolsa
+ presupuestal ($164,400 para Núcleo y $170,000 para Producto) y autorización del nuevo
+ cronograma extendido a 10 semanas.
+
+ De [persona] (Director de Operaciones): Confirmación oficial de que en la Semana 10
+ (específicamente el jueves 7 de enero de 2027) sí contaremos con la ventana de
+ mantenimiento autorizada para ejecutar el simulacro de apagado del Núcleo en producción.
+
+ De [persona] (Líder de motor antifraude): Confirmación hacia el Equipo Producto de que, tras
+ liberar sus restricciones en la semana 7, llegarán con los agentes y la consola operativos
+ para nuestro simulacro conjunto en la semana 10.
+

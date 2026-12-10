@@ -1,0 +1,322 @@
+<!--
+  Lab — Reglas personalizadas de Wazuh (Edición Blindada Red Team)
+  Equipo Núcleo · Seguridad de Sistemas
+  Archivo: /var/ossec/etc/rules/local_rules.xml
+-->
+
+<group name="lab,">
+
+<!-- ===================================================================
+     REGLA #1 (R1) — Fuerza bruta SSH contra el Núcleo
+     =================================================================== -->
+
+  <!-- Incluye 5710 (usuario inexistente), 5716 y 5760 para evitar evasión por enumeración -->
+  <rule id="100100" level="5">
+    <if_sid>5710, 5716, 5760</if_sid>
+    <description>Lab: fallo de autenticación SSH en $(dstuser) desde $(srcip)</description>
+    <group>authentication_failed,lab_r01,</group>
+  </rule>
+
+  <rule id="100101" level="10" frequency="5" timeframe="120">
+    <if_matched_sid>100100</if_matched_sid>
+    <same_source_ip />
+    <description>Lab R1: posible fuerza bruta SSH — 5 o más fallos desde $(srcip) en 2 minutos</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>authentication_failures,lab_r01,</group>
+  </rule>
+
+<rule id="100102" level="13" frequency="5" timeframe="120">
+    <if_matched_sid>100100</if_matched_sid>
+    <same_source_ip />
+    <regex>root|admin|ops|deploy|svc-consola-ops|postgres|mysql</regex>
+    <description>Lab R1: fuerza bruta SSH contra cuenta administrativa o crítica del Núcleo desde $(srcip)</description>
+    <mitre>
+      <id>T1110.001</id>
+    </mitre>
+    <group>authentication_failures,lab_r01,</group>
+  </rule>
+
+<!-- ===================================================================
+     REGLA #3 (R3) — Acceso exitoso a infraestructura fuera de horario
+     =================================================================== -->
+
+  <rule id="100300" level="10">
+    <if_sid>5715, 5501</if_sid>
+    <time>6:00 pm - 7:00 am</time>
+    <description>Lab R3: inicio de sesión exitoso en infraestructura fuera de horario — $(dstuser) desde $(srcip)</description>
+    <mitre>
+      <id>T1078</id>
+    </mitre>
+    <group>lab_r03,</group>
+  </rule>
+
+  <rule id="100301" level="12">
+    <if_sid>5715, 5501</if_sid>
+    <weekday>weekends</weekday>
+    <description>Lab R3: inicio de sesión exitoso en infraestructura en fin de semana — $(dstuser) desde $(srcip)</description>
+    <mitre>
+      <id>T1078</id>
+    </mitre>
+    <group>lab_r03,</group>
+  </rule>
+
+<!-- ===================================================================
+     REGLA #4 (R4) — Uso interactivo de cuentas de servicio
+     =================================================================== -->
+
+  <!-- Cubre cuentas svc-*, svc_*, mysql, postgres, db_admin y www-data -->
+  <rule id="100400" level="13">
+    <if_sid>5715, 5501</if_sid>
+    <regex>svc-|svc_|mysql|postgres|db_admin|www-data</regex>
+    <description>Lab R4: cuenta de servicio inició sesión interactiva desde $(srcip)</description>
+    <mitre><id>T1078.003</id></mitre>
+    <group>lab_r04,</group>
+  </rule>
+
+  <rule id="100401" level="12">
+    <if_sid>5401, 5402</if_sid>
+    <regex>svc-|svc_|mysql|postgres|db_admin|www-data</regex>
+    <description>Lab R4: cuenta de servicio intentó elevar privilegios con sudo</description>
+    <mitre><id>T1548.003</id></mitre>
+    <group>lab_r04,</group>
+  </rule>
+
+  <rule id="100402" level="12">
+    <if_group>audit</if_group>
+    <field name="audit.key">^lab_elevacion$</field>
+    <description>Lab R4: uso de su/sudo registrado por 0.....................................................auditd — uid $(audit.auid), comando $(audit.exe)</description>
+    <mitre>
+      <id>T1548.003</id>
+    </mitre>
+    <group>lab_r04,</group>
+  </rule>
+
+<!-- ===================================================================
+     REGLA #5 (R5) — Cambio de contraseña de cuentas de sistema
+     =================================================================== -->
+
+  <rule id="100500" level="13">
+    <if_group>audit</if_group>
+    <field name="audit.key">^lab_credenciales$</field>
+    <description>Lab R5: intento de cambio de credenciales de cuenta de sistema — ejecutable $(audit.exe), uid $(audit.auid)</description>
+    <mitre>
+      <id>T1098</id>
+    </mitre>
+    <group>lab_r05,</group>
+  </rule>
+
+<!-- ===================================================================
+     REGLA #6 (R6) — Destrucción de evidencia / manipulación de registros
+     =================================================================== -->
+
+  <rule id="100600" level="13">
+    <if_group>audit</if_group>
+    <field name="audit.key">^lab_logs$</field>
+    <description>Lab R6: modificación o borrado de archivos de registro — $(audit.exe) sobre $(audit.file.name)</description>
+    <mitre>
+      <id>T1070.002</id>
+    </mitre>
+    <group>lab_r06,</group>
+  </rule>
+
+  <!-- Usa (^|/) para atrapar tanto 'rm' como '/usr/bin/rm' o 'auditctl' -->
+  <rule id="100601" level="13">
+    <if_group>audit</if_group>
+    <field name="audit.key">^lab_logs$</field>
+    <field name="audit.exe" type="pcre2">(^|/)(shred|truncate|rm|auditctl)$</field>
+    <description>Lab R6: comando destructivo sobre registros o auditoría — $(audit.exe)</description>
+    <mitre>
+      <id>T1070.002</id>
+    </mitre>
+    <group>lab_r06,</group>
+  </rule>
+
+  <rule id="100602" level="12">
+    <if_group>audit</if_group>
+    <field name="audit.key">^lab_historial$</field>
+    <description>Lab R6: manipulación del historial de comandos (posible limpieza de huellas)</description>
+    <mitre>
+      <id>T1070.003</id>
+    </mitre>
+    <group>lab_r06,</group>
+  </rule>
+
+  <!-- Alerta cuando el agente Wazuh o auditd es detenido abruptamente -->
+  <rule id="100603" level="13">
+    <if_sid>504, 506, 80792</if_sid>
+    <description>Lab R6: interrupción abrupta del agente de monitoreo o desactivación de auditd</description>
+    <mitre>
+      <id>T1562.001</id>
+    </mitre>
+    <group>lab_r06,</group>
+  </rule>
+
+<!-- ===================================================================
+     REGLA #7 (R7) — Cuentas comprometidas y alteración de privilegios
+     =================================================================== -->
+
+  <rule id="100700" level="13">
+    <if_sid>5715, 5501</if_sid>
+    <list field="dstuser" lookup="match_key">etc/lists/lab-cuentas-comprometidas</list>
+    <description>Lab R7: inicio de sesión con una cuenta marcada como comprometida — $(dstuser) desde $(srcip)</description>
+    <mitre>
+      <id>T1078</id>
+    </mitre>
+    <group>lab_r07,</group>
+  </rule>
+
+  <rule id="100701" level="13">
+    <if_group>audit</if_group>
+    <field name="audit.key">^lab_usuarios$</field>
+    <description>Lab R7: modificación de usuarios, grupos o sudoers — $(audit.exe) ejecutado por uid $(audit.auid)</description>
+    <mitre>
+      <id>T1098</id>
+    </mitre>
+    <group>lab_r07,</group>
+  </rule>
+
+<!-- ===================================================================
+     REGLA #8 del PDF (R9) — SSH administrativo desde red no autorizada
+     =================================================================== -->
+
+  <rule id="100900" level="13">
+    <if_sid>5715</if_sid>
+    <list field="srcip" lookup="not_address_match_key">etc/lists/lab-redes-autorizadas</list>
+    <description>Lab R9: sesión SSH exitosa desde una red fuera de la lista autorizada — $(dstuser) desde $(srcip)</description>
+    <mitre>
+      <id>T1133</id>
+    </mitre>
+    <group>lab_r09,</group>
+  </rule>
+
+<!-- ===================================================================
+     REGLA #9 del PDF (R12) — Misma cuenta desde orígenes distintos
+     =================================================================== -->
+
+  <rule id="101200" level="12" frequency="2" timeframe="3600">
+    <if_matched_sid>5715</if_matched_sid>
+    <same_user />
+    <different_srcip />
+    <description>Lab R12: la cuenta $(dstuser) se autenticó desde direcciones de origen distintas en menos de una hora</description>
+    <mitre>
+      <id>T1078</id>
+    </mitre>
+    <group>lab_r12,</group>
+  </rule>
+
+<!-- ===================================================================
+     REGLA #10 del PDF (R13) — Herramientas de red y preparación de malware
+     =================================================================== -->
+
+  <rule id="101300" level="10">
+    <if_group>audit</if_group>
+    <field name="audit.key">^lab_herramientas$</field>
+    <description>Lab R13: ejecución de herramienta de red o descarga en servidor — $(audit.exe), uid $(audit.auid)</description>
+    <mitre>
+      <id>T1105</id>
+    </mitre>
+    <group>lab_r13,</group>
+  </rule>
+
+  <rule id="101301" level="13">
+    <if_group>audit</if_group>
+    <field name="audit.key">^lab_herramientas$</field>
+    <field name="audit.exe" type="pcre2">(^|/)(nmap|nc|ncat|socat|scp|sftp)$</field>
+    <description>Lab R13: escaneo, transferencia o túnel de red iniciado desde un servidor de Lab — $(audit.exe)</description>
+    <mitre>
+      <id>T1046</id>
+    </mitre>
+    <group>lab_r13,</group>
+  </rule>
+
+  <rule id="101302" level="12">
+    <if_group>audit</if_group>
+    <field name="audit.key">^lab_tmp_exec$</field>
+    <description>Lab R13: se otorgaron permisos de ejecución o se ejecutó un binario en directorio temporal — $(audit.exe)</description>
+    <mitre>
+      <id>T1222</id>
+    </mitre>
+    <group>lab_r13,</group>
+  </rule>
+
+<!-- ===================================================================
+     REGLA #11 del PDF (R14) — Persistencia: cuentas nuevas y privilegios
+     =================================================================== -->
+
+  <rule id="101400" level="12">
+    <if_group>adduser</if_group>
+    <description>Lab R14: se creó una cuenta o un grupo en un servidor de Lab</description>
+    <mitre>
+      <id>T1136.001</id>
+    </mitre>
+    <group>lab_r14,</group>
+  </rule>
+
+  <rule id="101401" level="13">
+    <if_group>audit</if_group>
+    <field name="audit.key">^lab_usuarios$</field>
+    <field name="audit.exe" type="pcre2">(^|/)(useradd|adduser|usermod|visudo)$</field>
+    <description>Lab R14: creación de cuenta, cambio de grupo o edición de sudoers — $(audit.exe) por uid $(audit.auid)</description>
+    <mitre>
+      <id>T1136</id>
+    </mitre>
+    <group>lab_r14,</group>
+  </rule>
+
+  <rule id="101402" level="13">
+    <if_sid>101400,101401</if_sid>
+    <time>6:00 pm - 7:00 am</time>
+    <description>Lab R14: alta de cuenta o cambio de privilegios fuera de horario — persistencia probable</description>
+    <group>lab_r14,</group>
+  </rule>
+
+<!-- ===================================================================
+     REGLA #2 del PDF (R15) — Preparación de exfiltración: volcados y compresión
+     =================================================================== -->
+
+  <rule id="101500" level="12">
+    <if_group>audit</if_group>
+    <field name="audit.key">^lab_exfil$</field>
+    <description>Lab R15: volcado o compresión masiva de datos — $(audit.exe), uid $(audit.auid)</description>
+    <mitre>
+      <id>T1560</id>
+    </mitre>
+    <group>lab_r15,</group>
+  </rule>
+
+  <rule id="101501" level="13">
+    <if_group>audit</if_group>
+    <field name="audit.key">^lab_exfil$</field>
+    <field name="audit.exe" type="pcre2">(^|/)(mysqldump|pg_dump|pg_dumpall)$</field>
+    <description>Lab R15: volcado completo de base de datos ejecutado en el Núcleo — $(audit.exe) por uid $(audit.auid)</description>
+    <mitre>
+      <id>T1005</id>
+    </mitre>
+    <group>lab_r15,</group>
+  </rule>
+
+  <rule id="101502" level="13">
+    <if_sid>101500,101501</if_sid>
+    <time>6:00 pm - 7:00 am</time>
+    <description>Lab R15: volcado o compresión masiva fuera de horario — fase de preparación de exfiltración</description>
+    <group>lab_r15,</group>
+  </rule>
+
+<!-- ===================================================================
+     EXTRA — Integridad del archivo compartido de credenciales y llaves SSH
+     =================================================================== -->
+
+  <rule id="101600" level="13">
+    <if_group>syscheck</if_group>
+    <field name="file" type="pcre2">(credencial|password|secret|\.env|id_rsa|\.pem|authorized_keys|crontab)</field>
+    <description>Lab EXTRA: cambio o acceso a un archivo crítico de credenciales o persistencia — $(file)</description>
+    <mitre>
+      <id>T1552.001</id>
+    </mitre>
+    <group>lab_fim,</group>
+  </rule>
+
+</group>
+

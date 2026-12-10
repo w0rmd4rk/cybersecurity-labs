@@ -1,0 +1,180 @@
+LEY DE PRIVACIDAD
+DEL CONSUMIDOR DE
+CALIFORNIA
+(California Consumer Privacy Act)
+
+[persona]
+¿DE QUÉ TRATA LA LEY Y QUIENES PARTICIPAN?
+La CCPA (aprobada en 2018,vigente desde 2020) da a los residentes de California control sobre sus datos personales y obliga a las empresas a
+decir qué recopilan, para qué y con quién lo comparten. La CPRA (California Privacy Rights Acts,aprobada en 2020, vigente desde 2023) la
+reformó y creó la agencia que la vigila, hoy llamada CalPrivacy.
+
+  1 · LA PERSONA                                    2 · LA EMPRESA                                     3 · QUIEN VIGILA
+
+  Residente de California                           Recopila y usa los datos personales.               Doble autoridad: CalPrivacy (CPPA)
+  (consumidor), aun si está fuera del               Debe avisar qué recopila, respetar                 dicta reglas, recibe quejas y multa;
+  estado; desde 2023 incluye                        los derechos de la persona y aplicar               el Fiscal General (AG) demanda en lo
+  empleados y contactos de negocios.                seguridad razonable.                               civil.
+  Puede saber, borrar y corregir sus
+  datos y negarse a la venta.
+Conceptos base de la ley
+
+ INFORMACIÓN PERSONAL                                    DATOS SENSIBLES
+ Dato que identifica o puede vincularse                  Seguro social, licencia, ubicación precisa, salud,
+ razonablemente con una persona o su hogar. Ej.:         biometría, orientación sexual y, desde 2025, datos
+ nombre, correo, IP, historial de navegación e           neuronales. La persona puede limitar su uso.
+ inferencias.
+
+ VENDER                                                  COMPARTIR
+ Entregar datos a un tercero a cambio de dinero u otro   Entregar datos para publicidad entre sitios, aunque
+ valor. Ej.: vender una lista de clientes.               no haya pago. Poner píxeles o cookies de anuncios
+                                                         de terceros activa el derecho a negarse.
+¿A QUIÉN APLICA?
+
+                                           EMPRESA CON FINES DE LUCRO
+                                            QUE OPERA EN CALIFORNIA
+
+                                                     2 · VOLUMEN DE DATOS                       3 · INGRESOS POR DATOS
+        1 · INGRESOS BRUTOS                   Comprar, vender o compartir datos de      Obtener 50 % o más de los ingresos anuales
+Más de US$26,625,000 en el año anterior.    100,000 o más residentes u hogares al año       de vender o compartir datos. Es un
+                                                       (antes eran 50,000).                    porcentaje, no una cantidad.
+ALCANCE, ROLES Y EXCEPCIONES
+
+QUIÉN ESTÁ OBLIGADO Y CON QUÉ ROL                                          EXENCIONES Y SUS LÍMITES
+Empresa: incluye filiales con la misma marca y alianzas.                   Organizaciones sin fines de lucro, gobierno y no residentes: la ley
+                                                                           no los cubre.
+Proveedor y contratista: tratan datos por contrato escrito que les
+prohíbe venderlos.                                                         Información pública: ya es abierta.
+
+Tercero: recibe datos sin esas restricciones y debe respetar el opt-out.   Salud (HIPAA/CMIA), crédito (FCRA) y finanzas (GLBA/CalFIPA):
+                                                                           tienen su propia ley. Pero la salud recabada fuera de HIPAA, como
+Data broker: vende datos sin trato directo; desde 2026 debe borrar por
+                                                                           en portales, sí queda sujeta.
+el portal DROP (multa de US$200 por día por solicitud).
+
+Desde 2023 protege también a empleados y contactos B2B.                    Las aseguradoras cumplen en ciertos casos desde 2026.
+Principios de protección de datos
+
+01 MINIMIZACIÓN                                                02 LIMITACIÓN DE FIN
+Recabar, usar y conservar solo lo razonablemente necesario y   Usar los datos solo para lo informado o algo compatible. Ej.:
+proporcional . Ej.: no pedir fecha de nacimiento para un       datos dados para un envío no sirven para publicidad. En
+boletín.                                                       mayo de 2026 el Fiscal General actuó contra GM por esto.
+
+03 TRANSPARENCIA Y RETENCIÓN                                   04 RESPONSABILIDAD
+Avisar en lenguaje sencillo qué se recopila, para qué y por    La empresa debe demostrar que cumple: evaluaciones de
+cuánto tiempo se conserva, antes de capturar los datos.        riesgo, auditorías y contratos formales con sus proveedores.
+Reglas especiales de la ley
+Reglas que la ley añade a los derechos generales para proteger al consumidor.
+
+                  Opt-out                                                                              Menores de 16: opt-in
+                                                    «Venta» y «compartir» amplios
+Se puede recabar sin pedir permiso previo,                                                  13 a 15: lo da el menor · menos de 13: los
+                                               Incluye entregar datos por algo de valor y
+pero el usuario puede negarse a la venta o                                                                    padres.
+                                                       la publicidad entre sitios.
+               al compartir.                                                                      Permiso previo de la persona
+
+               Señal global                                Elección simétrica                      Demanda privada limitada
+ El navegador avisa «no vender mis datos»        Aceptar y rechazar deben ser igual de      El consumidor solo puede demandar por
+       y la empresa debe respetarlo.                fáciles: sin diseños engañosos.                  brechas de seguridad.
+DERECHOS DE LOS CONSUMIDORES
+
+             Conocer                                Eliminar                              Corregir
+   Qué datos tienen de ti y copia.     Pedir que borren tus datos. Plazo:      Arreglar datos inexactos. Plazo:
+    Responden en 45+45 días.                      45+45 días.                            45+45 días.
+        (hasta 90 en total                     (hasta 90 en total                     (hasta 90 en total
+
+        Negarse (opt-out)                    Limitar datos sensibles                  Igualdad de trato
+No vender ni compartir mis datos. 15   Restringir salud o ubicación. 15 días   No te cobran más ni te niegan el
+           días hábiles.                             hábiles.                             servicio.
+CONTROLES TÉCNICOS Y OPERATIVOS
+
+AVISO AL RECABAR                            SEGURIDAD RAZONABLE                           CONTRATOS CON PROVEEDORES
+
+Informar qué datos se recopilan, para qué   Medidas como cifrado y controles tipo         Contrato escrito con cada proveedor al
+y por cuánto tiempo, antes de               CIS. Sin ellas, una brecha abre la puerta a   que la empresa entrega datos. Sin venta
+capturarlos.                                demandas.                                     ni otro uso
+
+EVALUACIONES DE RIESGO · 2026               DECISIONES AUTOMATIZADAS · 2027               AUDITORÍAS · 2028 A 2030
+
+Análisis previo de riesgos al usar datos    Sistemas que deciden sobre una persona        Revisión de que las medidas de seguridad
+delicados. Obligatorio desde 2026; los      sin intervención humana significativa. Sus    sí funcionan. Se escalona por ingresos:
+usos que ya existían, hasta dic 2027.       reglas rigen desde el 1 ene 2027.             abr 2028 (más de US$100 M), 2029
+                                                                                          (US$50–100 M), 2030 (menos de US$50 M).
+SANCIONES POR
+INCUMPLIMIENTO
+
+$2,663
+Multa de la autoridad: tope por infracción no intencional. Se cuenta por cada afectado.
+
+$7,988
+Multa de la autoridad: máximo por infracción intencional o con datos de menores de 16 años.
+
+$107–$799
+Demanda de la persona, solo por brecha: por consumidor e incidente.
+CASOS REALES DE SANCIÓN
+
+General Motors · US$12.75 M · Fiscal General · mayo 2026
+                                                           PATRÓN
+FedEx · US$2.975 M · Agencia (CPPA) · nov 2026
+                                                           Opciones para negarse que no
+Disney · US$2.75 M · Fiscal General · feb 2026             funcionan, señales de exclusión
+Lyft · US$1.8 M · Fiscal General · oct 2026                ignoradas y rastreadores tratados como
+                                                           si no compartieran datos.
+Hertz · US$1.55 M · Agencia (CPPA) · nov 2026
+Healthline · US$1.55 M · Fiscal General · jul 2025         Quién lo sancionó:
+                                                           Fiscal General: GM, Disney, Lyft,
+Jam City · US$1.4 M · Fiscal General · nov 2025
+                                                           Healthline y Jam City.
+Tractor Supply · US$1.35 M · Agencia (CPPA) · sep 2025
+Honda · US$632,500 · Agencia (CPPA) · mar 2025             Agencia (CPPA): FedEx, Hertz, Tractor
+                                                           Supply y Honda.
+NOTIFICACIÓN: ¿CUÁNDO AVISAR?
+
+                                           15 DÍAS
+     30 DÍAS NATURALES
+
+                                  Después de avisar, para
+  Plazo máximo tras descubrir
+                                mandar copia al Fiscal General
+          la brecha               (más de 500 afectados)
+ NOTIFICACIÓN: ¿CÓMO REALIZARLA?
+
+                                                                                                                  5 · 12 MESES GRATIS
+1 ·MEDIO                     2 · TÍTULO Y FORMATO                                   4 · CONTENCIÓN Y AYUDA
+                                                        3 · QUÉ PASÓ Y QUÉ DATOS
+                                                                                                                  No son meses de servicio
+                                                                                    «What We Are Doing»,          gratis en general: si la
+El aviso se manda           Se titula «Notice of Data                                                             empresa causó la brecha y
+                                                        Bajo «What Happened?» y     «What You Can Do» y «For
+directo a cada persona                                                                                            se expuso seguro social o
+                            Breach», con letra de al                                More Information». Con
+afectada, por carta o por                               «What Information Was
+                            menos 10 puntos y cinco                                 seguro social o licencia,     licencia, debe pagar 12
+correo electrónico.                                     Involved?»: qué ocurrió y
+                            encabezados fijos.                                      incluye a Experian,           meses de protección contra
+                                                        qué datos se expusieron.    TransUnion y Equifax.         robo de identidad.
+
+  Aviso sustituto (sitio web y medios): solo si el aviso directo costaría más de US$250,000, hay más de 500,000 afectados
+  o faltan datos de contacto.
+PRIVACIDAD
+COMO ESTÁNDAR
+La ley de California es el referente norteamericano en privacidad:
+
+1. Transparencia: avisar qué se recopila y para qué.
+2. Control: respetar el derecho a negarse y la señal del navegador.
+3. Responsabilidad: contratos, plazos y aviso de brechas.
+¡Gracias!
+REFERENCIAS
+
+REFERENCIAS CLAVE
+
+1. Texto vigente de la CCPA (CPPA, 1 ene 2026)
+cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf
+
+2. Reglas 2026 de la CPPA: controles, evaluaciones de riesgo y decisiones automatizadas
+cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+
+3. California Civil Code § 1798.82: notificación de brechas (Justia)
+law.justia.com/codes/california/code-civ/division-3/part-4/title-1-81/section-1798-82/
+

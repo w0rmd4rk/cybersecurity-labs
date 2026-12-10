@@ -12,5 +12,8 @@
 Matriz de riesgos, STRIDE, DFD, WBS, Gantt con ruta crítica, estimación de costos, reporte semáforo, control de cambios.
 
 ## Evidencia
-Pendiente: subir versiones sin nombres de empresa ni del caso (matriz, hoja STRIDE, Gantt).
+- [`plan-del-proyecto.txt`](evidencia/plan-del-proyecto.txt) y [`reporte-de-avance-replaneacion.txt`](evidencia/reporte-de-avance-replaneacion.txt)
+- Gantt: [`gantt-plan-original.png`](evidencia/gantt-plan-original.png) y [`gantt-replaneado-10-semanas.png`](evidencia/gantt-replaneado-10-semanas.png)
+- [`modelo-amenazas-stride.md`](evidencia/modelo-amenazas-stride.md)
+- [`presentacion-ccpa-cpra.txt`](evidencia/presentacion-ccpa-cpra.txt)
 

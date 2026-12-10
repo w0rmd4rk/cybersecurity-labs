@@ -1,0 +1,420 @@
+[empresa del caso]
+                                                     28 de octubre de 2026
+
+Plan del proyecto
+Equipo Núcleo · Alta disponibilidad y recuperación del Núcleo: réplica síncrona y simulacro de
+conmutación
+
+Descripción del proyecto
+
+Nombre y Claves que atiende del expediente: Arquitectura de Alta Disponibilidad y
+Recuperación del Núcleo (Atiende: [ref], [ref]).
+
+Objetivo: Implementar una réplica síncrona del motor transaccional para garantizar cero
+pérdida de datos (RPO 0) y ejecutar un simulacro que valide su recuperación en menos de
+4 horas (RTO 4).
+
+Entregable verificable: La base de datos operando con réplica síncrona en producción y
+un acta firmada del simulacro técnico con los tiempos de recuperación cronometrados.
+
+Dueño: [persona] (Directora de IT).
+
+Qué necesita del otro equipo y de qué otro proyecto depende:
+
+      ●​ Del Equipo Producto: Se acuerda sustituir la solicitud del "Modo Degradado" por la
+         habilitación de una página estática de mantenimiento en el balanceador de carga
+         durante el tiempo que tarda el sistema de pasar de una base de datos a otra (tiempo
+         de conmutación). A cambio, el Equipo Núcleo apoyará a Producto con la integración
+         y enrutamiento de los registros del Núcleo hacia el SIEM.
+      ●​ Dependencias: Con base en los tiempos estipulados, se elimina la dependencia
+         hacia el “Plan de continuidad de Negocio” actualizado ([ref]), la conmutación se
+         realizará con un instructivo técnico (Runbook) específico para la base de datos, lo
+         que permite ejecutar y validar el simulacro de manera independiente.
+      ●​ Hitos compartidos: Este proyecto no se declara terminado hasta concluir con éxito
+         el simulacro de conmutación del Núcleo en conjunto con el Equipo Producto, donde
+         se validará el RTO de 4 horas y el RPO 0.
+
+1. Desglose del trabajo
+
+ID         Paquete de trabajo           Entregable                   Responsable        Semanas
+
+PT1        Configuración de página de   Página estática alojada y    Desarrollador de   S1
+           mantenimiento estática       validada en el balanceador   Equipo Producto
+                                        de carga para redirigir
+                                        automáticamente el tráfico
+                                        de clientes durante la
+                                        conmutación.
+[empresa del caso]
+                                                        28 de octubre de 2026
+
+PT2       Implementación de réplica        Servidor secundario           DBA                   S1-S2- S3
+          síncrona y Runbook               operando con RPO 0 y
+                                           documento técnico
+                                           (Runbook) de conmutación
+                                           redactado.
+
+PT3       Pruebas técnicas aisladas de     Informe técnico confirmando   DBA, Ing. Infra. 2    S5-S6
+          disponibilidad                   la replicación (RPO 0) y
+                                           validación de red interna.
+
+PT4       Ejecución del simulacro de       Acta técnica firmada del      Equipo Núcleo         S7
+          conmutación y cierre (Hito)      simulacro validando RTO 4
+                                           h y reporte de avance para
+                                           el Comité.
+
+Paquete              Subtarea                  Depende de      Entregable                Responsable
+
+PT1 -                1.1 Desarrollar una       N/A             Página estática           Desarrollador de
+Configuración de     página estática y                         alojada y validada en     Equipo Producto
+página de            alojarla directamente                     el balanceador de
+mantenimiento        en el balanceador de                      carga.
+estática             carga de la                               Acta de liberación
+                     infraestructura del                       técnica firmada por el
+                     banco para redirigir el                   Desarrollador del
+                     tráfico de los clientes                   Equipo Producto
+                     automáticamente.                          (como ejecutor) y
+                     Esto protege la                           validada con la firma
+                     experiencia del                           del Equipo Núcleo
+                     usuario durante el                        (como solicitantes)
+                     tiempo de
+                     conmutación de la
+                     base de datos,
+                     sustituyendo la
+                     solicitud inicial de un
+                     "modo degradado"
+
+PT2 -                2.1 Aprovisionar y        N/A             Acta de entrega de        DBA
+Implementación de    configurar un servidor                    infraestructura
+réplica síncrona y   de base de datos                          firmada por el DBA
+Runbook              secundario con
+                                                               (como ejecutor
+                     replicación en tiempo
+                     real (síncrona) desde                     técnico) y autorizada
+                     el motor transaccional                    por la Directora de IT,
+                     principal, garantizando                   [persona] (como
+                     que ante un desastre                      dueña del proyecto)
+                     no exista pérdida
+                     alguna de información
+                     financiera o
+                     transacciones
+                     confirmadas (RPO 0)
+[empresa del caso]
+                                                          28 de octubre de 2026
+
+                   2.2 Documentar las         2.1               Documento técnico
+                   instrucciones técnicas
+                                                                (Runbook) redactado
+                   precisas para ejecutar
+                   el cambio (failover) del                     y firmado por el DBA
+                   servidor primario al                         y aprobado por la
+                   secundario. Este                             Directora de IT
+                   manual permite al                            ([persona]) para
+                   equipo técnico                               su uso oficial en
+                   recuperar el Núcleo de
+                                                                producción.
+                   forma independiente,
+                   eliminando la
+                   dependencia de
+                   esperar la
+                   actualización del Plan
+                   de Continuidad de
+                   Negocio general
+                   ([ref])
+
+PT3 -              3.1Forzar una              2.1 y 2.2         Informe técnico         DBA
+Pruebas técnicas   interrupción controlada                      firmado por el DBA
+aisladas de        de la replicación de                         confirmando la
+disponibilidad     datos para auditar el                        replicación (RPO 0)
+                   comportamiento del
+                   servidor secundario,
+                   validando
+                   técnicamente que el
+                   diseño cumple con la
+                   promesa de cero
+                   pérdida de datos
+                   (RPO 0) antes de
+                   integrarlo con el resto
+                   del ecosistema
+
+                   3.2 Simular una caída      1.1 y 2.1                                 Ingeniero de
+                   para comprobar que                           Acta de certificación   Infraestructura 2
+                   las rutas de red y los                       de red firmada por el
+                   DNS se actualizan                            Ingeniero de
+                   hacia el servidor                            Infraestructura 2,
+                   secundario sin                               evidenciando las
+                   bloqueos, asegurando
+                                                                pruebas exitosas de
+                   que las sucursales y la
+                   aplicación móvil                             conectividad
+                   puedan reconectarse
+                   exitosamente una vez
+                   terminada la
+                   conmutación
+[empresa del caso]
+                                                      28 de octubre de 2026
+
+PT4 -           4.1 Apagar el motor       3.1 y 3.2         Acta técnica firmada    Equipo Núcleo
+Ejecución del   transaccional principal                     del simulacro
+simulacro de    en producción en                            entregada a la
+conmutación y   coordinación con el                         directora de IT
+cierre (Hito)   Equipo Producto,                            ([persona]) y al
+                ejecutar el Runbook y                       CISO ([persona]),
+                encender el servidor                        certificando la
+                secundario para                             conmutación exitosa
+                demostrar al comité de                      en menos de 4 horas
+                dirección que el banco                      (RTO 4) y sin pérdida
+                [empresa del caso] es capaz de                           de datos (RPO 0).
+                recuperar toda su                           Anexando
+                operación en menos                          autorización de
+                de 4 horas (RTO 4) sin                      ventana de
+                perder un solo                              mantenimiento del
+                registro.                                   Director de
+                Este simulacro se                           Operaciones.
+                realizará en
+                coordinación con el
+                director de
+                operaciones junto con
+                la directora de TI,
+                quienes aprobaron la
+                ventana de 4 horas
+                para la realización de
+                estas pruebas.
+[empresa del caso]
+                                                                                           28 de octubre de 2026
+
+2. Cronograma en semanas
+
+Se decidió incluir una "Semana 0" en el cronograma como una fase de preparación previa para asegurar que nada nos retrase al
+momento de iniciar las tareas técnicas. El objetivo principal de estos días es tramitar el presupuesto y tener listo el servidor
+secundario (o activar nuestro Plan B si no nos dan el dinero), evitando que el DBA pierda días esperando a que le entreguen su
+equipo de trabajo. Además, aprovechamos esta semana extra para que el Equipo Producto nos adelante la programación de la
+página estática y para apartar oficialmente en la agenda a los ingenieros que nos van a prestar, garantizando que cuando
+arranque la Semana 1 tengamos los recursos y la infraestructura listos para trabajar sin bloqueos.
+  [empresa del caso]
+                                                       28 de octubre de 2026
+
+  3. Recursos y costos
+
+  3.1 Asignación de recursos por especialista
+  La participación del equipo técnico del Núcleo se distribuye de la siguiente manera a
+  lo largo de las 5 semanas del programa:
+
+Especialista               Paquetes asignados          Semanas de              Carga de trabajo en
+                                                       participación           el proyecto
+
+                           PT2 (Réplica y Runbook)     Semana 1, Semana 2,
+Administrador de Base de
+                                                       Semana 3, Semana 5,     19 días
+Datos (DBA)
+                           PT3 (Pruebas de RPO 0)      Semana 6
+
+Ingeniero de
+                           PT3 (Verificación de red)   Semana 5 y 6            7 días
+Infraestructura 2
+
+Desarrollador de Equipo    PT1 (Página estática)       Semana 1 y 2            2 días
+Producto
+
+Equipo Núcleo / DBA e      PT4 (Simulacro conjunto)    Semana 7                1 día
+Ing. 2
+
+  Nota: Durante la Semana 4, el DBA y el Ingeniero 2 quedan liberados del proyecto para atender
+  la operación regular.
+
+  3.2 Estimación de Costos del Proyecto.
+  El costo total estimado para el proyecto de Alta disponibilidad y recuperación del Núcleo es
+  de $178,800.00 MXN. Este presupuesto se calculó con base en los días de participación
+  activa de cada persona en el proyecto y la infraestructura requerida para la réplica síncrona
+  [empresa del caso]
+                                                       28 de octubre de 2026
+
+Concepto/Recurso            Carga de Trabajo (días)    Tarifa Interna          Costo total (MXN)
+(Paquetes)                                             Estimada
+
+Administrador de Base de
+                            19 días                    $4,800 /día             $91,200
+Datos (DBA) - PT2, PT3
+
+Ingeniero de
+Infraestructura 2 - PT3,    7 días                     $3,200 /días            $22,400
+PT4
+
+Desarrollador de Equipo     2 días                     $3,600/días             $7,200
+Producto- PT1
+
+Especialistas en conjunto   1 día                      $8,000 /día conjunto    $8,000
+(DBA e Ing. 2) -PT4,
+Simulacro                                              ($4,800 del DBA + día
+                                                       del ingeniero que son
+                                                       $3,200)
+
+Infraestructura y           Aprovisionamiento          Asignación global       $50,000
+Licenciamiento - Servidor
+y pruebas
+
+TOTAL ESTIMADO                                                                 $178,800
+
+  Supuestos del Presupuesto.
+  Para la validez de esta estimación, se asumen las siguientes condiciones:
+     ●​ Cálculo por días efectivos: La estimación económica refleja exactamente la carga de
+          trabajo desglosada en la tabla de asignación de recursos. El simulacro (PT4) se
+          presupuesta como 1 día de esfuerzo conjunto (1 día de DBA + 1 día de Ing. 2).
+      ●​ Recursos internos: Todo el trabajo técnico será ejecutado por el DBA y el Ingeniero
+          de Infraestructura 2 del equipo de [persona]. No se contempla la contratación de
+          proveedores externos para la mano de obra.
+   [empresa del caso]
+                                                       28 de octubre de 2026
+
+       ●​ Infraestructura y herramientas de prueba: La red actual soporta el tráfico de la
+          replicación síncrona sin necesidad de hardware de red adicional. La asignación de
+          $50,000.00 MXN se justifica por la necesidad de un aprovisionamiento ágil
+          (Cloud/IaaS) para el servidor secundario, el cual requiere discos de ultra alto
+          rendimiento (IOPS) para soportar la réplica síncrona sin frenar el motor transaccional
+          principal, además de cubrir las licencias comerciales (Enterprise) necesarias para las
+          pruebas técnicas (PT3)
+
+   4. Hitos compartidos
+
+Hito                Fecha acordada     Quién entrega qué                      Riesgo
+
+Página Estática      10 de             Equipo Producto: Programa y            Medio:Si se requieren
+(Acuerdo de Modo     noviembre         entrega la página de                   cambios, retrasa el inicio
+Degradado)                             mantenimiento estática acordada        de la tareas de producto
+                     Día 16            con el Equipo Núcleo.                  en semana 2.
+                     (Semana 2)
+                                       Equipo Núcleo: Previamente
+                                       provee las reglas de redirección del
+                                       balanceador. Posteriormente válida
+                                       el cumplimiento de requisitos del
+                                       trabajo de Equipo Producto.
+
+Integración de       27 de             Equipo Núcleo: Servidores del          Alto: Un retraso en esta
+Agentes- P3/PT2      noviembre         Núcleo y Consola con agentes y         instalación afectaría el
+                                       directiva de almacenamiento local.     tiempo de operación
+                     Día 33                                                   regular (BAU) del DBA en
+                     (Semana 4)        Equipo Producto: Agentes activos       la semana 3, y podría
+                                       en servidores de motor antifraude.                 impactar el inicio de
+                                                                              nuestras pruebas de
+                                                                              disponibilidad técnica
+                                                                              (PT3)
+
+Simulacro            17 de diciembre   Equipo Núcleo: Ejecución de la         Alto: Es el entregable final
+Conjunto de                            caída del motor principal y            de Dirección. Si el SIEM
+Conmutación          Día 53            validación del RTO de 4 horas          de Producto falla durante
+                     (Semana 7)                                               nuestra conmutación, el
+                                       Equipo Producto: Certificación en      hito fracasa para ambos,
+                                       el SIEM de cero registros perdidos     impidiendo el cierre formal
+                                       (RPO 0 de evidencia)                   de nuestro proyecto
+
+   5. Cinco riesgos del proyecto
+[empresa del caso]
+                                               28 de octubre de 2026
+
+Riesgo                   Probabilidad   Impacto                  Respuesta
+
+Retraso en la            Media          Alto                     Mitigar. Pedirle al DBA que
+redacción del                                                    documente los comandos a
+Runbook técnico                                                  la par que configura la
+                                                                 réplica. Si vemos que se
+                                                                 atrasa, asignaremos al
+                                                                 Ingeniero de Infraestructura
+                                                                 2 para que redacte el
+                                                                 manual bajo la supervisión
+                                                                 técnica del DBA. Aunque
+                                                                 esto le sumaría días de
+                                                                 trabajo al Ingeniero 2, no
+                                                                 desajusta nuestro
+                                                                 presupuesto porque él tiene
+                                                                 una tarifa más baja (
+                                                                 3, 200/𝑑í𝑎)
+                                                                 que el DBA (4,800/día). Así
+                                                                 equilibramos costo y
+                                                                 liberamos al especialista con
+                                                                 mayor facturación
+
+La réplica síncrona      Media          Alto                     Mitigar. Forzar a que dos
+no se estabiliza a                                               servidores estén idénticos
+tiempo                                                           en tiempo real puede hacer
+                                                                 lento al sistema. Si en las
+                                                                 primeras semanas vemos
+                                                                 que la red no soportaría,
+                                                                 aplicamos el "Plan B
+                                                                 técnico": Mandaremos
+                                                                 únicamente el archivo de
+                                                                 movimientos y
+                                                                 configuraremos el sistema
+                                                                 para que el servidor
+                                                                 principal obligatoriamente
+                                                                 espere la confirmación del
+                                                                 servidor secundario de que
+                                                                 ya recibió y guardó el
+                                                                 archivo antes de dar por
+                                                                 terminada la transacción. De
+                                                                 esta forma, enviamos un
+                                                                 archivo mucho más ligero
+                                                                 por la red, pero
+                                                                 mantenemos el proceso
+                                                                 100% síncrono y
+                                                                 garantizamos que no se
+                                                                 pierda nada .
+
+El simulacro falla sin   Media          Alto                     Mitigar y aceptar.Como el
+segunda                                                          simulacro oficial es hasta la
+oportunidad                                                      Semana 7, usaremos las
+                                                                 pruebas de las semanas
+                                                                 previas como un "ensayo
+                                                                 general" de manera interna.
+                                                                 Si el día oficial el simulacro
+                                                                 falla, se acepta el error, se
+                                                                 levanta el acta de lo que
+[empresa del caso]
+                                     28 de octubre de 2026
+
+                                                       falló y se presenta a
+                                                       dirección con un plan de
+                                                       corrección (demostrando
+                                                       control ante crisis)
+
+Retraso de Producto   Baja    Bajo                     Mitigar. Realizar revisiones
+en la entrega de la                                    semanales de avance con el
+página estática.                                       Equipo Producto. De esta
+                                                       manera, si ellos se llegan a
+                                                       atrasar con su entregable de
+                                                       la página estática, nosotros
+                                                       podremos      realizar   una
+                                                       página menos completa
+                                                       pero útil para reemplazarla,
+                                                       sin que su retraso nos frene.
+                                                       Escalar a la Directora de TI,
+                                                       dueña del proyecto, ante
+                                                       cualquier desviación.
+
+Costo mayor           Media   Media                    Mitigar.Para no pasarnos de
+estimado                                               los $50,000 MXN estimados,
+                                                       analizaremos al menos dos
+                                                       cotizaciones diferentes
+                                                       desde la Semana 0 en ese
+                                                       caso y presentarlas ante el
+                                                       comité. Si aún así el costo
+                                                       supera nuestro presupuesto,
+                                                       se escalará inmediatamente
+                                                       con la directora de IT antes
+                                                       de contratar cualquier cosa.
+
+Presupuesto no        Media   Alto                     Mitigar y Aceptar. Si el
+aprobado                                               comité no nos autoriza el
+                                                       presupuesto para comenzar
+                                                       el proyecto, activaremos el
+                                                       plan B de infraestructura,
+                                                       utilizaremos un servidor
+                                                       físico interno que la empresa ya
+                                                       tenga y usamos licencias
+                                                       existentes. Se firmará un
+                                                       acta con la dirección
+                                                       aceptando el riesgo de que
+                                                       usar infraestructura
+                                                       “prestada” o de menor
+                                                       calidad puede alentar o
+                                                       frenar las transacciones de
+                                                       la empresa.
+
