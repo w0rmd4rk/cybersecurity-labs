@@ -8,6 +8,3 @@
 
 ## Herramientas
 Neo4j, Cypher, Protégé, OWL, SWRL, diagrams.net.
-
-## Evidencia
-Pendiente: subir el .owl y las consultas Cypher.

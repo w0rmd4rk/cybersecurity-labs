@@ -9,5 +9,3 @@ Burp Suite, PortSwigger Web Security Academy, Metasploit, Metasploitable, Nmap N
 
 ## Evidencia
 - Módulos de Metasploit usados (del historial de msfconsole): `evidencia/metasploit-modulos.md`
-
-Pendiente: capturas de los laboratorios de PortSwigger y de la sesión de Metasploit (sin IPs).

@@ -13,6 +13,4 @@ Flags de usuario y root en baseme; bitácora de cada comando.
 
 ## Evidencia
 - [`bitacora-baseme.md`](evidencia/bitacora-baseme.md)
-
-### Pendiente de agregar a `evidencia/`
-- [x] Informe de baseme sin contraseñas, IPs ni hashes: `evidencia/informe-baseme.md`
+- [`informe-baseme.md`](evidencia/informe-baseme.md)

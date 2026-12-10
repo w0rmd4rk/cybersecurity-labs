@@ -13,6 +13,3 @@ Reporte técnico (objetivo, metodología, hallazgos, no conformidades, opinión 
 
 ## Evidencia
 - [`REPORTE_actividad4.md`](evidencia/REPORTE_actividad4.md)
-
-### Pendiente de agregar a `evidencia/`
-- [ ] PDF del manual de la auditoría y los informes T4 / T5 A1 / T5 A2, pero solo versiones sin contraseñas, IPs ni hashes (las originales los traen)

@@ -16,4 +16,3 @@ Matriz de riesgos, STRIDE, DFD, WBS, Gantt con ruta crítica, estimación de cos
 - Gantt: [`gantt-plan-original.png`](evidencia/gantt-plan-original.png) y [`gantt-replaneado-10-semanas.png`](evidencia/gantt-replaneado-10-semanas.png)
 - [`modelo-amenazas-stride.md`](evidencia/modelo-amenazas-stride.md)
 - [`presentacion-ccpa-cpra.txt`](evidencia/presentacion-ccpa-cpra.txt)
-

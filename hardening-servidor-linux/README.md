@@ -13,7 +13,4 @@ Configuración endurecida y reportes de autoauditoría.
 
 ## Evidencia
 - [`00-auditoria.conf`](evidencia/00-auditoria.conf)
-
-### Pendiente de agregar a `evidencia/`
-- [x] Salida de ssh-audit: `evidencia/ssh-audit.md`
-- [ ] Salida de Lynis (puntaje): requiere correr `sudo lynis audit system` en la Kali
+- [`ssh-audit.md`](evidencia/ssh-audit.md)

@@ -13,8 +13,3 @@ Servicios funcionando en laboratorio.
 
 ## Evidencia
 - [`correo-web-ftp-firewalld.md`](evidencia/correo-web-ftp-firewalld.md): proyecto de correo, web, FTP y firewalld (texto saneado)
-- (en esta carpeta, `evidencia/`)
-
-### Pendiente de agregar a `evidencia/`
-- [ ] Archivo `.pkt` de Packet Tracer
-- [ ] Capturas de Roundcube y de las reglas de firewalld

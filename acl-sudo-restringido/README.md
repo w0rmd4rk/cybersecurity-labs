@@ -13,8 +13,4 @@ Pruebas positivas y negativas superadas.
 
 ## Evidencia
 - [`LEEME.md`](evidencia/LEEME.md)
-
-### Pendiente de agregar a `evidencia/`
-- [ ] `/etc/sudoers.d/proyectos` (copiar con sudo)
-- [x] Salida de `getfacl`: `evidencia/getfacl-proyectos.md`
-- [ ] Salida de `sudo -l -U` (requiere sudo)
+- [`getfacl-proyectos.md`](evidencia/getfacl-proyectos.md)

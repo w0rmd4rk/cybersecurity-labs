@@ -17,7 +17,3 @@ Reglas operando y alertas generadas con ataques simulados (5–26 oct 2026).
 - [`actualizar_agente.sh`](evidencia/actualizar_agente.sh)
 - [`ver_ip_wazuh.sh`](evidencia/ver_ip_wazuh.sh)
 - [`local_rules.xml`](evidencia/local_rules.xml): las 27 reglas personalizadas
-
-### Pendiente de agregar a `evidencia/`
-- [ ] Captura de una alerta de Wazuh
-- [ ] Captura del panel de Nagios
