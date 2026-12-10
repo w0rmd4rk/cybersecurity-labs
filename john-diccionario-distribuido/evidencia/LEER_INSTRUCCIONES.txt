@@ -1,0 +1,13 @@
+¡Hola! Aquí tienes los pasos exactos para tu parte de la práctica:
+
+1. Abre una terminal DENTRO de esta misma carpeta (donde está este archivo de texto).
+2. Ejecuta este comando para preparar tu máquina:
+   ./instalar_ambiente.sh
+   (Te pedirá tu contraseña de Linux para instalar las herramientas. Deja que termine de procesar).
+3. Cuando termine, entra a la carpeta de los hashes con este comando:
+   cd hashes
+4. Inicia el ataque ejecutando:
+   ./ataque.sh
+5. Deja la compu trabajando (va a usar todos los núcleos de tu procesador). 
+6. Cuando el ataque termine, se generará ahí mismo un archivo llamado "exitos_encontrados.txt".
+7. ¡Mándame ese archivo para juntar todas las contraseñas que logramos romper en equipo!
